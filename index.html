@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ustaad उस्ताद · AI personal trainer</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css?v=1797607519">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo-mark" aria-hidden="true">उ</span><div><b>Ustaad <span class="dev">उस्ताद</span></b><small>Your AI form coach</small></div></div>
+</header>
+
+<main>
+  <section id="home" class="panel">
+    <div class="hero">
+      <div class="hero-txt">
+                <h1 class="hero-h">Every rep<br>graded.<br>Every fault<br>fixed.</h1>
+        <p class="lede">Ustaad tracks 33 joints, counts your reps, scores each one out of 100, then shows <b>your own body</b> moved into the right position, with the exact second to fix.</p>
+        <ol class="steps"><li><b>Film</b> from the side</li><li><b>Track</b> 33 joints</li><li><b>Score</b> each rep</li><li><b>Fix</b> it on your own body</li></ol>
+      </div>
+      <div class="hero-vis"><canvas id="herocv" width="560" height="420"></canvas><div class="hero-cap" id="herocap"></div></div>
+    </div>
+
+    <div class="actions">
+      <label class="act act-up" id="drop">
+        <input id="file" type="file" accept="video/*" hidden>
+        <div class="act-ic">🎬</div>
+        <div class="act-main">
+          <h3>Analyse a video</h3>
+          <p>Drop a clip here or choose one. Ustaad works out the exercise by itself.</p>
+        </div>
+        <span class="act-btn">Choose a video</span>
+        <span class="act-foot">MP4, MOV or WEBM. Works best at 10 to 60 seconds, filmed side-on.</span>
+      </label>
+      <div class="act act-cam">
+        <div class="act-ic">📷</div>
+        <div class="act-main">
+          <h3>Train live</h3>
+          <p>Real-time rep counter and voice coaching. Recorded, so you can replay it graded.</p>
+        </div>
+        <div class="act-row">
+          <select id="exsel" aria-label="Exercise"></select>
+          <button id="live" type="button" class="act-btn solid">Start camera</button>
+        </div>
+        <span class="act-foot" id="exhint"></span>
+      </div>
+    </div>
+    <div class="meta-row">
+      <label class="meta">📏 Height <input id="hcm" type="number" min="120" max="220" value="170" class="hcm"> cm <small>for cm and m/s</small></label>
+      <span class="meta">🔒 Your video never leaves this computer</span>
+      <span class="meta">🙏 Greet Ustaad with a namaste</span>
+    </div>
+
+    <section class="libsec" aria-labelledby="libtitle">
+      <div class="lib-head">
+        <h2 id="libtitle">Perfect form library</h2>
+        <div class="lib-tools"><div id="libcats" class="seg" role="tablist" aria-label="Body area"></div><input id="libq" type="search" placeholder="Search, e.g. glutes" autocomplete="off" aria-label="Search exercises"></div>
+      </div>
+      <div class="lib2">
+        <div class="lp">
+          <canvas id="lpcv" width="900" height="560" aria-label="Animated perfect form"></canvas>
+          <div class="lp-info">
+            <div class="lp-row"><div><div id="lp-t" class="lp-t"></div><div id="lp-m" class="lp-m"></div></div><span id="lp-badge" class="lp-badge"></span></div>
+            <p id="lp-say" class="lp-say" aria-live="polite"></p>
+            <div class="lp-btns"><button id="lp-watch" type="button">Watch with narration</button><button id="lp-cam" type="button" class="ghost">Grade mine on camera</button></div>
+          </div>
+        </div>
+        <div class="lr">
+          <div class="bmx">
+            <div class="bmx-head"><span id="bmx-label">Tap a muscle to find exercises for it</span><button id="bmx-clear" type="button" class="ghost mini" hidden>Show all</button></div>
+            <div id="bmx" class="bmx-pair"></div>
+          </div>
+          <div id="lib" class="ll" role="listbox" aria-label="Exercises"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="studio" class="panel" hidden>
+    <div class="studio-head">
+      <button id="back" class="ghost" type="button">← Back</button>
+      <h2 id="stitle">Squat</h2>
+      <div class="sbtns">
+        <button id="stop" class="danger" type="button" hidden>■ Stop &amp; grade</button>
+        <button id="voice" class="ghost" type="button" title="Voice cues">🔊</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-col"><div id="stage" class="stage">
+        <video id="vid" playsinline muted></video>
+        <canvas id="cv"></canvas>
+        <div class="hud">
+          <div class="hud-reps"><span id="hreps">0</span><small>reps</small></div>
+          <div id="hgrade" class="hud-grade"></div>
+        </div>
+        <div id="cue" class="cue"></div>
+        <div id="pop" class="pop"></div>
+        <div id="busy" class="busy" hidden><div class="spin"></div><p id="busyt">Loading pose model…</p><div class="bar"><i id="busyp"></i></div></div>
+        <div id="count" class="countdown" hidden></div>
+        <div id="coachbox" class="coachbox" hidden></div>
+      </div>
+      <canvas id="chart" class="chart" height="120"></canvas></div>
+      <aside id="side" class="side"><canvas id="minipf" class="mini-pf" width="400" height="300"></canvas><div class="tiny" id="minipf-l">Perfect form, synced to your rep</div><div id="sideinfo"></div></aside>
+    </div>
+
+    <div id="tl" class="timeline" hidden><div class="tl-track"><i id="tlhead"></i></div></div>
+    <div id="controls" class="controls" hidden>
+      <button id="play" type="button">▶ Play</button>
+      <button id="slow" class="ghost" type="button">0.5×</button>
+      <button id="slowmo" class="ghost" type="button">🐢 Slow-mo on faults: on</button>
+      <button id="ghostbtn" class="ghost" type="button">👻 Ghost of best rep: on</button>
+      <button id="coach" type="button">🎓 Form Fix: walk me through my mistakes</button>
+      <button id="seeperfect" class="ghost" type="button">📚 Perfect form</button>
+      <span class="tiny">Click a rep on the timeline to jump to it.</span>
+    </div>
+
+    <div id="report" class="report" hidden></div>
+  </section>
+</main>
+
+<div id="pfm" class="pfm" hidden><div class="pfm-card">
+  <div class="pfm-head"><h2 id="pfm-t">Perfect squat</h2><button id="pfm-x" class="ghost" type="button">✕</button></div>
+  <div class="pfm-exs" id="pfm-exs"></div>
+  <canvas id="pfm-cv" width="900" height="620"></canvas>
+  <div id="pfm-say" class="pfm-say"></div>
+  <div class="pfm-ctl"><button id="pfm-play" type="button">❚❚ Pause</button><input id="pfm-ph" type="range" min="0" max="1000" value="0"><button id="pfm-slow" class="ghost" type="button">Speed 1×</button><button id="pfm-voice" class="ghost" type="button">🔊 Narrate: on</button></div>
+  <div id="pfm-rules" class="pfm-rules"></div>
+</div></div>
+<div id="fx" class="fx" aria-hidden="true"></div>
+<footer class="foot">Built with MediaPipe Pose, FFmpeg and Claude. <span id="egg">Psst: try the Konami code.</span></footer>
+<script type="module" src="app.js?v=1797607519"></script>
+</body>
+</html>

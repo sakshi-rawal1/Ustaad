@@ -1,0 +1,2 @@
+# Optional: the Python engine (FFmpeg + MediaPipe). Without it, MediaPipe runs in the browser.
+mediapipe>=0.10.14
